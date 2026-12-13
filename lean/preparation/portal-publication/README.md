@@ -19,3 +19,29 @@ The portal freezes the statement below and registers the exact [Lean target](../
 ## Definitions and assumptions
 
     Each $k$th power may be used at most once, and the empty sum represents $0$. For every $k \ge 1$, all sufficiently large integers have such a representation, so $T(k)$ exists.
+
+## Source attribution
+
+Authors: Paul Erdős, Ronald L. Graham
+
+Location: Section 6, printed page 55, in the paragraph beginning “For a complete sequence S”, the sentence asking about infinitely many strict drops.
+
+Erdős and Graham posed the question in their monograph. Sprague proved completeness for every positive exponent. Kim gave an explicit general upper bound. Wiener proved the eighth-power threshold and a ninth-power lower bound that together rule out a drop at exponent eight.
+
+Previous manuscript commit: `a6241209c4bb09a71fd7e40bb46369a02d200a0a`
+
+## 中文题名
+
+相异正整数幂的完备阈值是否无穷多次下降（Erdős 第 345 题）
+
+## 中文题面
+
+对每个正整数 $k$，令 $T(k)$ 为满足下列条件的最小非负整数：每个整数 $n \ge T(k)$ 都能表示成有限个互不相同的正整数 $k$ 次幂之和。是否有无穷多个正整数 $k$ 满足 $T(k)>T(k+1)$？
+
+## 中文假设
+
+每个 $k$ 次幂至多使用一次，空和表示 $0$。对每个 $k \ge 1$，所有充分大的整数都有这种表示，因此 $T(k)$ 存在。
+
+## 中文来源说明
+
+Paul Erdős 与 Ronald L. Graham，《组合数论中的新老问题与结果》，Monographies de L’Enseignement Mathématique 第 28 卷，1980 年，第 6 节，印本第 55 页。
