@@ -24,11 +24,11 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: Paul Erdős, Ronald L. Graham
 
-Location: Section 6, printed page 55, in the paragraph beginning “For a complete sequence S”, the sentence asking about infinitely many strict drops.
+Location: Section 6, printed page 55, in the paragraph beginning “For a complete sequence S”, the conjecture about infinitely many strict drops beginning “It seems highly likely that”.
 
-Erdős and Graham posed the question in their monograph. Sprague proved completeness for every positive exponent. Kim gave an explicit general upper bound. Wiener proved the eighth-power threshold and a ninth-power lower bound that together rule out a drop at exponent eight.
+Erdős and Graham conjectured infinitely many strict drops in their monograph. Sprague proved completeness for every positive exponent. Kim gave an explicit general upper bound. Wiener proved the eighth-power threshold and a ninth-power lower bound that together rule out a drop at exponent eight.
 
-Previous manuscript commit: `a6241209c4bb09a71fd7e40bb46369a02d200a0a`
+Previous manuscript commit: `8ebec1c48b3d8b74087d658635a7c6aa82277181`
 
 ## 中文题名
 
