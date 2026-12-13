@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $k$",
+      "id": "positive-exponent",
+      "lean_fragment": "{k : ℕ | 0 < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a sum of finitely many distinct $k$th powers of positive integers.",
+      "id": "distinct-finite-powers",
+      "lean_fragment": "∃ B : Finset ℕ,\n      (∀ x ∈ B, ∃ a : ℕ, 0 < a ∧ a ^ k = x) ∧\n      n = Finset.sum B (fun x => x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the empty sum represents $0$.",
+      "id": "empty-sum",
+      "lean_fragment": "∃ B : Finset ℕ,\n      (∀ x ∈ B, ∃ a : ℕ, 0 < a ∧ a ^ k = x) ∧\n      n = Finset.sum B (fun x => x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer $n \\ge T(k)$ is a sum of finitely many distinct $k$th powers of positive integers.",
+      "id": "complete-tail",
+      "lean_fragment": "let thresholds (k : ℕ) : Set ℕ :=\n  {m | ∀ n : ℕ, m ≤ n →\n    ∃ B : Finset ℕ,\n      (∀ x ∈ B, ∃ a : ℕ, 0 < a ∧ a ^ k = x) ∧\n      n = Finset.sum B (fun x => x)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the least nonnegative integer such that every integer $n \\ge T(k)$ is a sum of finitely many distinct $k$th powers of positive integers.",
+      "id": "least-thresholds",
+      "lean_fragment": "IsLeast (thresholds k) a ∧ IsLeast (thresholds (k + 1)) b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which $T(k)>T(k+1)$?",
+      "id": "strict-consecutive-drop",
+      "lean_fragment": "IsLeast (thresholds k) a ∧ IsLeast (thresholds (k + 1)) b ∧ b < a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many positive integers $k$ for which $T(k)>T(k+1)$?",
+      "id": "infinitely-many",
+      "lean_fragment": "{k : ℕ | 0 < k ∧ ∃ a b : ℕ,\n  IsLeast (thresholds k) a ∧ IsLeast (thresholds (k + 1)) b ∧ b < a}.Infinite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a22b4ae668b9638a7270db0676c4c58969114e7",
+  "reading": {
+    "en": {
+      "contribution": "The formalization specifies finite sets of distinct powers and compares the least thresholds at consecutive exponents. A proof establishes infinitely many strict drops, and a disproof establishes that the thresholds eventually never decrease.",
+      "credit": "Paul Erdős and Ronald L. Graham proposed the conjecture in their 1980 monograph. R. Sprague proved completeness for positive powers. Doyon Kim gave a general upper bound, and Michael J. Wiener determined the eighth-power threshold and established a lower bound for ninth powers. The Formal Conjectures Authors supplied a corresponding Lean statement.",
+      "motivation": "Every positive exponent has a point beyond which all integers are sums of distinct positive powers. The question asks how often that first point moves down when the exponent increases by one.",
+      "statement": "For each positive integer $k$, let $T(k)$ be the least nonnegative integer such that every integer $n \\ge T(k)$ is a sum of finitely many distinct $k$th powers of positive integers. Are there infinitely many positive integers $k$ for which $T(k)>T(k+1)$?",
+      "title": "Erdős Problem 345 on infinitely many drops in the completeness thresholds for distinct powers"
+    },
+    "zh": {
+      "contribution": "形式化用有限集保证幂值互不相同，并比较相邻指数的最小完备阈值。证明将确立无穷多次严格下降，否证将确立从某个指数起阈值始终非递减。",
+      "credit": "Paul Erdős 和 Ronald L. Graham 在一九八零年的合著中提出猜想。R. Sprague 证明了正整数次幂的完备性。Doyon Kim 给出一般上界，Michael J. Wiener 确定了八次幂阈值并给出九次幂阈值的下界。Formal Conjectures 作者提供了相应的 Lean 陈述。",
+      "motivation": "固定一个正指数后，达到某个起点的每个整数都能写成互不相同的正整数幂之和。题目问指数每次加一时，这个最小起点是否会无穷多次下降。",
+      "statement": "对每个正整数 $k$，令 $T(k)$ 为满足下列条件的最小非负整数：每个整数 $n \\ge T(k)$ 都能表示成有限个互不相同的正整数 $k$ 次幂之和。是否有无穷多个正整数 $k$ 满足 $T(k)>T(k+1)$？",
+      "title": "相异正整数幂的完备阈值是否无穷多次下降（Erdős 第 345 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-085217-A5B8-CompletenessThresholdsForDistinctPowersDropInfinitelyOften",
+  "review_scope": {
+    "boundary_cases": "空有限集给出零，一次幂的最小起点为零，零次幂不完备。对于正阈值，最大缺项是最小起点减一，所以 Kim 和 Wiener 的惯例可转换。原书同时给出平方最大缺项 128 和含端点的阈值定义，按定义应取 129。",
+    "correspondence": {
+      "conclusion": "严格下降要求后一指数的最小阈值小于当前指数的最小阈值，且满足该条件的正指数有无穷多个。",
+      "correspondence": "正幂和包含空和并且都非负，负起点不合要求。每个正指数的候选集合因完备性非空，因自然数良序而有唯一最小元。用这两个最小元替换阈值函数在每个指数给出等价的下降条件。",
+      "definitions": "原书印本第 53 页用有限支撑的零一系数选取序列项，第 54 页定义完备性，第 55 页用最小尾段起点定义阈值。正指数时各正底数的幂值互异，所以选取项等价于选取有限幂值集合。",
+      "hypotheses": "指数和底数为正整数，被表示数至少达到非负起点。正指数幂的完备性是文献定理，在目标中，比较用两个真实的最小元见证给出。",
+      "reviewer": "site-review-ZP4TXs_J_YB9COSzPBu6huTspw2PDHBnrKDABKvqhFc",
+      "scope": "证明方向等价于任意远仍有下降。否证方向等价于从某指数起所有相邻阈值非递减。原书所举二的幂仅为候选线索，已知有限指数的计算和阈值界各有其局部范围。",
+      "source_statement": "Erdős 与 Graham 的一九八零年专著第 6 节印本第 55 页猜想相邻正指数之间会发生无穷多次严格下降。登记的 E345 题库原页将该句写成真假问句。"
+    },
+    "dependencies": "冻结声明只导入 Mathlib。原书第 54 页的多项式完备性和 Sprague 的正幂完备性支持语义对照。固定的 Formal Conjectures 声明与其有限子集和定义单独用于核对陈述。",
+    "domains": "所有指数、底数、候选阈值和被表示数在 Lean 中取自然数。指数和底数另要求为正。因为候选阈值非负，题面的整数尾段所量化的值恰好都可用自然数表示。",
+    "nonvacuity": "每个正指数均有完备性保证，且自然数中的最小候选唯一。指数集合的有限或无穷因此仅取决于相邻阈值的严格比较。",
+    "preparer": "site-publication-2a22b4ae668b9638a7270db0676c4c58969114e7",
+    "reviewer": "site-review-ZP4TXs_J_YB9COSzPBu6huTspw2PDHBnrKDABKvqhFc",
+    "source_sha256": "70f18fdeaecf92282b183201eef8dfe1a6faea5cac7b2e34e03c6c5bbd16493d",
+    "target_digest": "2642c7b9917685816df27647d674fb64b2c38b190d1f4460c5ba37dd3da21a07"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 6, printed page 55, in the paragraph beginning “For a complete sequence S”, the conjecture about infinitely many strict drops beginning “It seems highly likely that”.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham conjectured infinitely many strict drops in their monograph. Sprague proved completeness for every positive exponent. Kim gave an explicit general upper bound. Wiener proved the eighth-power threshold and a ninth-power lower bound that together rule out a drop at exponent eight.",
+    "revision": "2a22b4ae668b9638a7270db0676c4c58969114e7",
+    "sha256": "70f18fdeaecf92282b183201eef8dfe1a6faea5cac7b2e34e03c6c5bbd16493d"
+  },
+  "source_digest": "70f18fdeaecf92282b183201eef8dfe1a6faea5cac7b2e34e03c6c5bbd16493d",
+  "sources": {
+    "README.md": {
+      "sha256": "70f18fdeaecf92282b183201eef8dfe1a6faea5cac7b2e34e03c6c5bbd16493d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet thresholds (k : ℕ) : Set ℕ :=\n  {m | ∀ n : ℕ, m ≤ n →\n    ∃ B : Finset ℕ,\n      (∀ x ∈ B, ∃ a : ℕ, 0 < a ∧ a ^ k = x) ∧\n      n = Finset.sum B (fun x => x)}\n{k : ℕ | 0 < k ∧ ∃ a b : ℕ,\n  IsLeast (thresholds k) a ∧ IsLeast (thresholds (k + 1)) b ∧ b < a}.Infinite\n)\n",
+    "state": "preparing",
+    "target_digest": "2642c7b9917685816df27647d674fb64b2c38b190d1f4460c5ba37dd3da21a07"
+  },
+  "target_id": "proposition"
+}

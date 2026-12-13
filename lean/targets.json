@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2642c7b9917685816df27647d674fb64b2c38b190d1f4460c5ba37dd3da21a07",
-      "source": {
-        "revision": "2a22b4ae668b9638a7270db0676c4c58969114e7",
-        "path": "README.md",
-        "sha256": "70f18fdeaecf92282b183201eef8dfe1a6faea5cac7b2e34e03c6c5bbd16493d",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 6, printed page 55, in the paragraph beginning “For a complete sequence S”, the conjecture about infinitely many strict drops beginning “It seems highly likely that”.",
-        "prior_credit": "Erdős and Graham conjectured infinitely many strict drops in their monograph. Sprague proved completeness for every positive exponent. Kim gave an explicit general upper bound. Wiener proved the eighth-power threshold and a ninth-power lower bound that together rule out a drop at exponent eight."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $k$, let $T(k)$ be the least nonnegative integer such that every integer $n \\ge T(k)$ is a sum of finitely many distinct $k$th powers of positive integers. Are there infinitely many positive integers $k$ for which $T(k)>T(k+1)$?",
@@ -36,7 +23,44 @@
           "title": "相异正整数幂的完备阈值是否无穷多次下降（Erdős 第 345 题）",
           "value": "固定命题后，可核验相邻指数的完备阈值是否无穷多次严格下降，也可核验其否定，即阈值最终不下降。命题明确规定各项互不相同，两个指数都取最小完备阈值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空有限集给出零，一次幂的最小起点为零，零次幂不完备。对于正阈值，最大缺项是最小起点减一，所以 Kim 和 Wiener 的惯例可转换。原书同时给出平方最大缺项 128 和含端点的阈值定义，按定义应取 129。",
+        "correspondence": {
+          "conclusion": "严格下降要求后一指数的最小阈值小于当前指数的最小阈值，且满足该条件的正指数有无穷多个。",
+          "correspondence": "正幂和包含空和并且都非负，负起点不合要求。每个正指数的候选集合因完备性非空，因自然数良序而有唯一最小元。用这两个最小元替换阈值函数在每个指数给出等价的下降条件。",
+          "definitions": "原书印本第 53 页用有限支撑的零一系数选取序列项，第 54 页定义完备性，第 55 页用最小尾段起点定义阈值。正指数时各正底数的幂值互异，所以选取项等价于选取有限幂值集合。",
+          "hypotheses": "指数和底数为正整数，被表示数至少达到非负起点。正指数幂的完备性是文献定理，在目标中，比较用两个真实的最小元见证给出。",
+          "reviewer": "site-review-ZP4TXs_J_YB9COSzPBu6huTspw2PDHBnrKDABKvqhFc",
+          "scope": "证明方向等价于任意远仍有下降。否证方向等价于从某指数起所有相邻阈值非递减。原书所举二的幂仅为候选线索，已知有限指数的计算和阈值界各有其局部范围。",
+          "source_statement": "Erdős 与 Graham 的一九八零年专著第 6 节印本第 55 页猜想相邻正指数之间会发生无穷多次严格下降。登记的 E345 题库原页将该句写成真假问句。"
+        },
+        "dependencies": "冻结声明只导入 Mathlib。原书第 54 页的多项式完备性和 Sprague 的正幂完备性支持语义对照。固定的 Formal Conjectures 声明与其有限子集和定义单独用于核对陈述。",
+        "domains": "所有指数、底数、候选阈值和被表示数在 Lean 中取自然数。指数和底数另要求为正。因为候选阈值非负，题面的整数尾段所量化的值恰好都可用自然数表示。",
+        "evidence": {
+          "audit_sha256": "466894262325a148cca3c5e412ddcb22b418470b937929c9fea2d78abdf14b12",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3698dd9a72c68a3185b51b8f948ffe83ecd8fcc8bc9856845b1c06b274094147"
+        },
+        "nonvacuity": "每个正指数均有完备性保证，且自然数中的最小候选唯一。指数集合的有限或无穷因此仅取决于相邻阈值的严格比较。",
+        "preparer": "site-publication-2a22b4ae668b9638a7270db0676c4c58969114e7",
+        "reviewer": "site-review-ZP4TXs_J_YB9COSzPBu6huTspw2PDHBnrKDABKvqhFc",
+        "source_sha256": "70f18fdeaecf92282b183201eef8dfe1a6faea5cac7b2e34e03c6c5bbd16493d",
+        "target_digest": "2642c7b9917685816df27647d674fb64b2c38b190d1f4460c5ba37dd3da21a07"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 6, printed page 55, in the paragraph beginning “For a complete sequence S”, the conjecture about infinitely many strict drops beginning “It seems highly likely that”.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham conjectured infinitely many strict drops in their monograph. Sprague proved completeness for every positive exponent. Kim gave an explicit general upper bound. Wiener proved the eighth-power threshold and a ninth-power lower bound that together rule out a drop at exponent eight.",
+        "revision": "2a22b4ae668b9638a7270db0676c4c58969114e7",
+        "sha256": "70f18fdeaecf92282b183201eef8dfe1a6faea5cac7b2e34e03c6c5bbd16493d"
+      },
+      "state": "ready",
+      "target_digest": "2642c7b9917685816df27647d674fb64b2c38b190d1f4460c5ba37dd3da21a07"
     }
   }
 }
