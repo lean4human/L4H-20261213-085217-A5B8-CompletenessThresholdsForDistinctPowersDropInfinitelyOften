@@ -15,15 +15,15 @@
       "state": "preparing",
       "target_digest": "2642c7b9917685816df27647d674fb64b2c38b190d1f4460c5ba37dd3da21a07",
       "source": {
-        "revision": "8ebec1c48b3d8b74087d658635a7c6aa82277181",
+        "revision": "2a22b4ae668b9638a7270db0676c4c58969114e7",
         "path": "README.md",
-        "sha256": "81a5c8fefc370f28d2fa5342980da82bda9774936e462a21ffcc7d0f0adc5ed3",
+        "sha256": "70f18fdeaecf92282b183201eef8dfe1a6faea5cac7b2e34e03c6c5bbd16493d",
         "authors": [
           "Paul Erdős",
           "Ronald L. Graham"
         ],
-        "locator": "Section 6, printed page 55, in the paragraph beginning “For a complete sequence S”, the sentence asking about infinitely many strict drops.",
-        "prior_credit": "Erdős and Graham posed the question in their monograph. Sprague proved completeness for every positive exponent. Kim gave an explicit general upper bound. Wiener proved the eighth-power threshold and a ninth-power lower bound that together rule out a drop at exponent eight."
+        "locator": "Section 6, printed page 55, in the paragraph beginning “For a complete sequence S”, the conjecture about infinitely many strict drops beginning “It seems highly likely that”.",
+        "prior_credit": "Erdős and Graham conjectured infinitely many strict drops in their monograph. Sprague proved completeness for every positive exponent. Kim gave an explicit general upper bound. Wiener proved the eighth-power threshold and a ninth-power lower bound that together rule out a drop at exponent eight."
       },
       "reading": {
         "en": {
