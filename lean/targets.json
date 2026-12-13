@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-085217-A5B8-CompletenessThresholdsForDistinctPowersDropInfinitelyOften",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2642c7b9917685816df27647d674fb64b2c38b190d1f4460c5ba37dd3da21a07",
+      "source": {
+        "revision": "a6241209c4bb09a71fd7e40bb46369a02d200a0a",
+        "path": "README.md",
+        "sha256": "0430c25ffe6307628029b5f3778dc585767ee34fa143da8642d8af0b235211df",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 6, printed page 55, in the paragraph beginning “For a complete sequence S”, the sentence asking about infinitely many strict drops.",
+        "prior_credit": "Erdős and Graham posed the question in their monograph. Sprague proved completeness for every positive exponent. Kim gave an explicit general upper bound. Wiener proved the eighth-power threshold and a ninth-power lower bound that together rule out a drop at exponent eight."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $k$, let $T(k)$ be the least nonnegative integer such that every integer $n \\ge T(k)$ is a sum of finitely many distinct $k$th powers of positive integers. Are there infinitely many positive integers $k$ for which $T(k)>T(k+1)$?",
+          "title": "Erdős Problem 345 on infinitely many drops in the completeness thresholds for distinct powers",
+          "value": "A fixed proposition makes it possible to verify either infinitely many strict drops between consecutive thresholds or eventual nondecrease. It specifies the distinctness of the summands and takes the least threshold at each exponent."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$，令 $T(k)$ 为满足下列条件的最小非负整数：每个整数 $n \\ge T(k)$ 都能表示成有限个互不相同的正整数 $k$ 次幂之和。是否有无穷多个正整数 $k$ 满足 $T(k)>T(k+1)$？",
+          "title": "相异正整数幂的完备阈值是否无穷多次下降（Erdős 第 345 题）",
+          "value": "固定命题后，可核验相邻指数的完备阈值是否无穷多次严格下降，也可核验其否定，即阈值最终不下降。命题明确规定各项互不相同，两个指数都取最小完备阈值。"
+        }
+      }
+    }
+  }
 }
